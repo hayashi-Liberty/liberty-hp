@@ -50,20 +50,26 @@ br.sp-only{display:inline !important}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="hdcss">.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hd .in{max-width:1240px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.gnav{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:700;letter-spacing:.05em}
+.gnav a{text-decoration:none;color:#1C2353}.gnav a:hover{color:#3AA6B5}
+.cta-s{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:30px;background:#1C2353;color:#fff !important;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.06em}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#1C2353;color:#fff;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em}
+.menu summary::-webkit-details-marker{display:none}
+.menu .panel{position:absolute;right:0;top:56px;width:min(86vw,320px);background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(28,35,83,.18);padding:14px 22px}
+.menu .panel a{display:block;padding:12px 0;border-bottom:1px solid #eef0f5;text-decoration:none;font-weight:700}
+.menu .panel a:last-child{border-bottom:0}
+@media (max-width:900px){.gnav{display:none}.menu{display:block}}</style>
 </head><body>
 
 <div id="page" data-aud="multi" style="width: 100%; background: #ffffff; color: #1C2353; font-family: 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.8; display: flex; flex-direction: column">
-<header style="position: sticky; top: 0; z-index: 50; background: #ffffff; box-shadow: 0 2px 10px rgba(28,35,83,0.06)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<a href="../" style="display: block"><img src="../logo.png" alt="Liberty株式会社" style="height: 34px; width: auto; display: block; margin-top: 8px"></a>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
-<div style="display: flex; gap: 8px"><a href="../contact/" class="pc-only" style="display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 120px; background: #ffffff; color: #1B1C5E; border: 2px solid #1B1C5E; border-radius: 0 0 8px 8px; text-decoration: none; padding: 0 16px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em">お問い合わせ</a><a href="../service/#price" class="pc-only" style="display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 120px; background: #E3962F; color: #ffffff; border: 0; border-radius: 0 0 8px 8px; text-decoration: none; padding: 0 16px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em">料金を見る</a><a href="../service/#form" style="display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 120px; background: #DE4F5A; color: #ffffff; border: 0; border-radius: 0 0 8px 8px; text-decoration: none; padding: 0 16px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em">無料商圏診断</a></div>
-<nav aria-label="メインメニュー" class="pc-only" style="display: flex; gap: 26px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em">
-<a href="../business/" style="color: #1C2353; text-decoration: none">事業内容</a><a href="../service/" style="color: #1C2353; text-decoration: none">サービス</a><a href="../service/#price" style="color: #1C2353; text-decoration: none">料金</a><a href="../cases/" style="color: #1C2353; text-decoration: none">事例</a><a href="../news/" style="color: #1C2353; text-decoration: none">お知らせ</a><a href="../company/" style="color: #1C2353; text-decoration: none">会社概要</a><a href="../recruit/" style="color: #1C2353; text-decoration: none">採用</a>
-</nav>
-</div>
-</div>
-</header><section style="background: #ffffff"><div class="sp-tight" style="max-width: 1000px; margin: 0 auto; padding: 56px 32px 56px"><h1 style="margin: 0 0 10px; font-size: clamp(26px, 6vw, 38px); font-weight: 900; letter-spacing: 0.1em; line-height: 1.5; text-align: center; color: #1C2353">会社概要</h1><p style="margin: 0 auto 36px; max-width: 760px; font-size: 16px; line-height: 1.9; text-align: center; color: #1C2353">店舗の<wbr>集客を、<wbr>数字で<wbr>管理する<wbr>会社です。</p><h2 id="info" style="margin: 0 0 18px; padding: 0 0 10px; border-bottom: 3px solid #6EBFCB; font-size: clamp(20px, 4.6vw, 26px); font-weight: 900; letter-spacing: 0.08em; color: #1C2353; scroll-margin-top: 110px">会社情報</h2>
+<header class="hd"><div class="in">
+<a href="../" style="display:block"><img src="../logo.png" alt="Liberty株式会社" style="height:32px;width:auto;display:block"></a>
+<nav class="gnav" aria-label="メインメニュー"><a href="../business/">事業内容</a><a href="../service/">サービス</a><a href="../cases/">事例</a><a href="../news/">お知らせ</a><a href="../company/">会社概要</a><a href="../recruit/">採用</a><a class="cta-s" href="../contact/">お問い合わせ</a></nav>
+<details class="menu"><summary aria-label="メニューを開く">MENU</summary><nav class="panel" aria-label="メニュー"><a href="../business/">事業内容</a><a href="../service/">サービス</a><a href="../cases/">事例</a><a href="../news/">お知らせ</a><a href="../company/">会社概要</a><a href="../recruit/">採用</a><a href="../service/#form">無料商圏診断</a><a href="../contact/">お問い合わせ</a></nav></details>
+</div></header><section style="background: #ffffff"><div class="sp-tight" style="max-width: 1000px; margin: 0 auto; padding: 56px 32px 56px"><h1 style="margin: 0 0 10px; font-size: clamp(26px, 6vw, 38px); font-weight: 900; letter-spacing: 0.1em; line-height: 1.5; text-align: center; color: #1C2353">会社概要</h1><p style="margin: 0 auto 36px; max-width: 760px; font-size: 16px; line-height: 1.9; text-align: center; color: #1C2353">店舗の<wbr>集客を、<wbr>数字で<wbr>管理する<wbr>会社です。</p><h2 id="info" style="margin: 0 0 18px; padding: 0 0 10px; border-bottom: 3px solid #6EBFCB; font-size: clamp(20px, 4.6vw, 26px); font-weight: 900; letter-spacing: 0.08em; color: #1C2353; scroll-margin-top: 110px">会社情報</h2>
 <div style="max-width: 860px; margin: 0 auto">
 <table class="ctable" style="width: 100%; border-collapse: collapse"><tbody>
 <tr><th scope="row" style="width: 1%; white-space: nowrap; padding: 16px clamp(14px, 3vw, 44px); text-align: center; vertical-align: middle; border-top: 2px solid #ffffff; background: #6EBFCB; font-size: 15px; font-weight: 900; letter-spacing: 0.08em; color: #ffffff">会社名</th><td style="padding: 16px clamp(14px, 3vw, 28px); border-top: 2px solid #ffffff; font-size: 15px; color: #1C2353">Liberty株式会社</td></tr>
