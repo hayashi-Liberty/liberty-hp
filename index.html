@@ -85,6 +85,12 @@ a{color:inherit}
 .fnav p{margin:0 0 10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;color:#9AA3B8}
 .fnav a{display:block;padding:3px 0;font-size:14px;text-decoration:none}
 .fnav a:hover{text-decoration:underline}
+.igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.icard{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-radius:20px;padding:36px 40px;text-decoration:none;transition:box-shadow .2s}
+.icard:hover{box-shadow:0 8px 24px rgba(28,35,83,.10)}
+.icard .en{margin:0 0 10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;letter-spacing:.28em;color:#6B7590}
+.icard .t{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:.06em}
+.icard .arr{flex:0 0 56px;height:56px;border-radius:50%;background:#E6EAF1;display:flex;align-items:center;justify-content:center;font-size:20px}
 @media (max-width:980px){
  .gnav{display:none}.menu{display:block}
  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow>div{border-left:0;padding-left:0;border-bottom:1px solid #E3E6EC}
@@ -93,6 +99,7 @@ a{color:inherit}
  .hero-grid{grid-template-columns:1fr !important;gap:40px !important}
  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
  .vgrid{grid-template-columns:1fr !important}
+ .igrid{grid-template-columns:1fr}.icard{padding:28px 26px}
 }
 @media (max-width:720px){
  .wrap{padding:0 20px}.sec{padding:72px 0}
@@ -154,7 +161,7 @@ a{color:inherit}
 <div class="two" style="display:flex;gap:40px;padding:32px 0;border-bottom:1px solid #D9DDE5"><p class="en" style="margin:0;flex:0 0 120px;font-size:13px;font-weight:600;letter-spacing:.2em;color:#6B7590">MISSION</p><div style="flex:1"><p class="mincho" style="margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);line-height:1.6">心震える瞬間を、街に増やす。</p><p style="margin:0">思わず誰かに話したくなる体験、また来たいと思える時間。そんな「心が震える瞬間」を持つお店が、街にもっと増えていくように。私たちは、そのお店と、まだ出会っていないお客様をつなぎます。</p></div></div>
 <div class="two" style="display:flex;gap:40px;padding:32px 0;border-bottom:1px solid #D9DDE5"><p class="en" style="margin:0;flex:0 0 120px;font-size:13px;font-weight:600;letter-spacing:.2em;color:#6B7590">VISION</p><div style="flex:1"><p class="mincho" style="margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);line-height:1.6">心震える店が、ちゃんと見つかり、<br>ちゃんと選ばれる世の中。</p><p style="margin:0">良いお店ほど、宣伝が苦手なことがあります。声の大きさではなく、お店の良さで選ばれるように。届ける相手と回数を数字で決め、来店を売上と客数で確かめる仕組みを、どのお店でも使えるものにしていきます。</p></div></div>
 <div class="two" style="display:flex;gap:40px;padding:32px 0"><p class="en" style="margin:0;flex:0 0 120px;font-size:13px;font-weight:600;letter-spacing:.2em;color:#6B7590">VALUE</p>
-<div style="flex:1"><p class="mincho" style="margin:0 0 20px;font-size:clamp(20px,2.2vw,24px)">6つの行動指針</p><div class="vgrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px"><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">01</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">お客様の理想から入れ</p><p style="margin:0;font-size:14px">制約からではなく、お店が本当に実現したいことから逆算する。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">02</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">まず試して、数字で確かめろ</p><p style="margin:0;font-size:14px">考え込んで止まらない。小さく試し、結果から最速で直す。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">03</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">震えないものは出すな</p><p style="margin:0;font-size:14px">自分が「行きたい」と思えないものは、お客様にも届かない。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">04</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">圧倒的当事者意識</p><p style="margin:0;font-size:14px">任された店は、自分の店。言われたこと以上をやり切る。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">05</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">正直であれ</p><p style="margin:0;font-size:14px">数字をごまかさない。悪い知らせほど、早く正直に伝える。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">06</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">与えることから始めよう</p><p style="margin:0;font-size:14px">自分の利益より先に、お店と仲間に手を差し伸べる。</p></div></div></div></div>
+<div style="flex:1"><p class="mincho" style="margin:0 0 20px;font-size:clamp(20px,2.2vw,24px)">6つの行動指針</p><div class="vgrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px"><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">01</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">自分が震えないものは出さない</p><p style="margin:0;font-size:14px">「このお店に行きたい」と自分が思えないものは、世に出さない。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">02</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">店に行ってから考える</p><p style="margin:0;font-size:14px">会議室の仮説より、客席で見たことを信じる。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">03</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">効かなかったも、成果にする</p><p style="margin:0;font-size:14px">うまくいかなかった施策から、次に効く理由を持ち帰る。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">04</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">悪い数字から先に出す</p><p style="margin:0;font-size:14px">報告は、良い結果より先に悪い結果から。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">05</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">自分の店として、口を出す</p><p style="margin:0;font-size:14px">頼まれた範囲の外でも、お店のためになるなら提案する。</p></div><div><p class="en" style="margin:0;font-size:12px;color:#6B7590">06</p><p style="margin:2px 0 8px;font-size:17px;font-weight:700">一店舗で終わらせない</p><p style="margin:0;font-size:14px">一店舗で分かったことを、次の店と次の会社に生かす。</p></div></div></div></div>
 </div>
 <p style="margin:28px 0 0"><a class="btn fill" href="mvv/">ミッション・ビジョン・バリューを詳しく読む</a></p></div>
 </div></section>
@@ -205,26 +212,10 @@ a{color:inherit}
 </div></section>
 
 
-<section class="sec" id="company"><div class="wrap">
-<div class="shead"><p class="no">08<b>COMPANY</b></p><div><h2 class="mincho">会社と代表</h2></div></div>
-<div class="two" style="display:flex;gap:56px;margin-left:280px" >
-<div style="flex:1 1 55%">
-<table style="width:100%;border-collapse:collapse;font-size:14px;border-top:1px solid #1C2353">
-<tr><th style="text-align:left;width:32%;padding:14px 0;border-bottom:1px solid #E3E6EC;font-weight:700">会社名</th><td style="padding:14px 0;border-bottom:1px solid #E3E6EC">Liberty株式会社（リバティ）</td></tr>
-<tr><th style="text-align:left;padding:14px 0;border-bottom:1px solid #E3E6EC;font-weight:700">代表者</th><td style="padding:14px 0;border-bottom:1px solid #E3E6EC">代表取締役社長　林 秀永</td></tr>
-<tr><th style="text-align:left;padding:14px 0;border-bottom:1px solid #E3E6EC;font-weight:700">設立</th><td style="padding:14px 0;border-bottom:1px solid #E3E6EC">2021年1月14日</td></tr>
-<tr><th style="text-align:left;padding:14px 0;border-bottom:1px solid #E3E6EC;font-weight:700">資本金</th><td style="padding:14px 0;border-bottom:1px solid #E3E6EC">100万円</td></tr>
-<tr><th style="text-align:left;padding:14px 0;border-bottom:1px solid #E3E6EC;font-weight:700">メンバー</th><td style="padding:14px 0;border-bottom:1px solid #E3E6EC">15名（社員・業務委託・アルバイトを含む）</td></tr>
-<tr><th style="text-align:left;padding:14px 0;border-bottom:1px solid #E3E6EC;font-weight:700">事業内容</th><td style="padding:14px 0;border-bottom:1px solid #E3E6EC">店舗集客の設計と効果検証、SNS運用代行、インフルエンサーキャスティング、ジオターゲット広告の運用、LP制作、MEO整理代行、AI対策代行、データベース化、クリエイター向けツールの提供</td></tr>
-<tr><th style="text-align:left;padding:14px 0;border-bottom:1px solid #E3E6EC;font-weight:700">対応エリア</th><td style="padding:14px 0;border-bottom:1px solid #E3E6EC">全国</td></tr>
-</table>
-<p style="margin:20px 0 0"><a class="btn" href="company/">会社概要を見る</a></p></div>
-<div style="flex:1 1 45%"><img src="ceo.jpg" alt="代表取締役社長 林 秀永" width="480" height="600" style="width:100%;max-width:340px;height:auto;display:block">
-<p style="margin:14px 0 4px;font-size:13px">代表取締役社長　<b style="font-size:17px;letter-spacing:.1em">林 秀永</b></p>
-<p class="mincho" style="margin:12px 0 10px;font-size:19px;line-height:1.7">意味の見えない集客を、数字で終わらせる。</p>
-<p style="margin:0 0 14px;font-size:14px">店舗の現場に立ち、その後も長く店舗の集客に関わるなかで、「反応は良かったのに客席は変わらない」場面を何度も見てきました。続けるかやめるかを数字で決められる集客を、一店舗ずつ増やしていきます。</p>
-<a href="company/#message" style="font-size:14px;font-weight:700">代表メッセージを読む →</a></div>
-</div></div></section>
+<section class="sec" id="company" style="background:#EEF2F9;border-top:0"><div class="wrap">
+<p style="margin:0 0 24px;font-size:15px;font-weight:700;letter-spacing:.12em;color:#6B7590">会社情報</p>
+<div class="igrid"><a class="icard" href="company/"><div><p class="en">COMPANY</p><p class="t">会社概要</p></div><span class="arr">→</span></a><a class="icard" href="leadership/"><div><p class="en">MESSAGE</p><p class="t">代表挨拶</p></div><span class="arr">→</span></a><a class="icard" href="mvv/"><div><p class="en">MISSION / VISION / VALUE</p><p class="t">企業理念</p></div><span class="arr">→</span></a><a class="icard" href="alliance/"><div><p class="en">ALLIANCE</p><p class="t">アライアンス・協業</p></div><span class="arr">→</span></a></div>
+</div></section>
 
 <section class="sec" id="recruit" style="background:#1C2353;color:#fff;border-top:0"><div class="wrap">
 <div class="shead" style="margin-bottom:32px"><p class="no" style="color:#9AA3B8">09<b style="color:#fff">RECRUIT</b></p><div><h2 class="mincho">作って終わりにせず、<br>数字を見て次を決める<br>仲間を募集しています。</h2></div></div>
