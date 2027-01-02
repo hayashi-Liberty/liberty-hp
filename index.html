@@ -18,183 +18,199 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:#fff;color:#1C2353;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;overflow-x:clip;word-break:normal;line-break:strict}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:#1C2353;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;overflow-x:clip;word-break:normal;line-break:strict;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.mincho{font-family:'Zen Old Mincho',serif;font-weight:700;letter-spacing:.06em}
-.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
-.lbl{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:.28em;color:#3AA6B5}
-.lbl::before{content:"";width:28px;height:1px;background:#3AA6B5}
-.h2{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.5;color:#1C2353}
-.pill{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 10px 0 24px;border-radius:40px;background:#fff;border:1px solid #dfe4ee;color:#1C2353;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.06em;box-shadow:0 4px 14px rgba(28,35,83,.06);transition:transform .2s,box-shadow .2s}
-.pill:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(28,35,83,.12)}
-.pill i{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#EEF3F8;font-style:normal;font-size:14px;color:#1B3676}
-.pill.dark{background:#1C2353;border-color:#1C2353;color:#fff}.pill.dark i{background:rgba(255,255,255,.16);color:#fff}
-.pill.coral{background:#DE4F5A;border-color:#DE4F5A;color:#fff}.pill.coral i{background:rgba(255,255,255,.2);color:#fff}
-.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.hd .in{max-width:1240px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.gnav{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:700;letter-spacing:.05em}
-.gnav a{text-decoration:none;color:#1C2353}.gnav a:hover{color:#3AA6B5}
-.cta-s{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:30px;background:#1C2353;color:#fff !important;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.06em}
+.mincho{font-family:'Zen Old Mincho',serif;font-weight:700;letter-spacing:.04em}
+.en{font-family:'Outfit',sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.sec{padding:104px 0;border-top:1px solid #E3E6EC}
+.shead{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-bottom:48px}
+.shead .no{margin:0;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:.2em;color:#6B7590}
+.shead .no b{display:block;font-size:13px;color:#1C2353;letter-spacing:.2em}
+.shead h2{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.55}
+.shead p.lead{margin:14px 0 0;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:50px;padding:0 22px;border:1px solid #1C2353;border-radius:2px;background:#fff;color:#1C2353;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.06em;transition:background .2s,color .2s}
+.btn::after{content:"→";font-family:'Outfit',sans-serif}
+.btn:hover{background:#1C2353;color:#fff}
+.btn.fill{background:#1C2353;color:#fff}.btn.fill:hover{background:#2C3670}
+.btn.red{background:#C8424D;border-color:#C8424D;color:#fff}.btn.red:hover{background:#A93540}
+.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #E3E6EC}
+.hd .in{max-width:1240px;margin:0 auto;padding:0 28px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.gnav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;letter-spacing:.04em}
+.gnav a{text-decoration:none;color:#1C2353}.gnav a:hover{text-decoration:underline;text-underline-offset:6px}
+.cta-s{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:2px;background:#1C2353;color:#fff !important;font-size:13px;font-weight:700;text-decoration:none !important;letter-spacing:.06em}
 .menu{display:none;position:relative}
-.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#1C2353;color:#fff;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid #1C2353;border-radius:2px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em}
 .menu summary::-webkit-details-marker{display:none}
-.menu .panel{position:absolute;right:0;top:56px;width:min(86vw,320px);background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(28,35,83,.18);padding:14px 22px}
-.menu .panel a{display:block;padding:12px 0;border-bottom:1px solid #eef0f5;text-decoration:none;font-weight:700}
+.menu .panel{position:absolute;right:0;top:50px;width:min(86vw,320px);background:#fff;border:1px solid #E3E6EC;padding:8px 20px;box-shadow:0 12px 30px rgba(28,35,83,.12)}
+.menu .panel a{display:block;padding:12px 0;border-bottom:1px solid #EEF0F4;text-decoration:none;font-weight:500}
 .menu .panel a:last-child{border-bottom:0}
-.sec{padding:120px 0}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.scard{display:block;text-decoration:none;color:#1C2353;border-radius:18px;transition:transform .25s}
-.scard:hover{transform:translateY(-4px)}
-.scard .th{aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(28,35,83,.08)}
-.scard .th svg{display:block;width:100%;height:100%}
-.scard h3{margin:18px 0 6px;font-size:18px;font-weight:900;letter-spacing:.04em}
-.scard p{margin:0;font-size:14px;line-height:1.85}
-.scard .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#3AA6B5}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.nums>div{padding:10px 24px;border-left:1px solid #dfe4ee}.nums>div:first-child{border-left:0}
-.news a{display:grid;grid-template-columns:120px 120px 1fr;gap:16px;align-items:center;padding:22px 4px;border-bottom:1px solid #e6e9f0;text-decoration:none;color:#1C2353}
-.news a:hover{background:#F7F9FC}
-.tag{display:inline-block;padding:2px 12px;border-radius:20px;background:#EEF3F8;font-size:12px;font-weight:700;color:#1B3676;text-align:center}
+.rpt{border:1px solid #D9DDE5;background:#fff}
+.rpt table{width:100%;border-collapse:collapse;font-size:13px}
+.rpt th,.rpt td{padding:9px 12px;border-bottom:1px solid #EEF0F4;text-align:right;font-variant-numeric:tabular-nums}
+.rpt th:first-child,.rpt td:first-child{text-align:left}
+.rpt thead th{font-size:11px;font-weight:700;color:#6B7590;background:#F5F6F8}
+.svc{border-top:1px solid #1C2353}
+.svc .row{display:grid;grid-template-columns:64px 1.1fr 1.6fr 1fr;gap:24px;padding:28px 0;border-bottom:1px solid #E3E6EC;align-items:start}
+.svc .n{font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:#6B7590;padding-top:3px}
+.svc h3{margin:0;font-size:19px;font-weight:700;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.svc h3 small{display:block;margin-top:4px;font-size:12px;font-weight:500;color:#6B7590;letter-spacing:.04em}
+.svc p{margin:0;font-size:14px;line-height:1.9}
+.svc ul{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.8}
+.svc ul li::before{content:"— ";color:#8A93A8}
+.svc .price{margin-top:10px;font-size:13px;font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #1C2353;border-bottom:1px solid #E3E6EC}
+.flow>div{padding:22px 16px 26px;border-left:1px solid #E3E6EC;position:relative}
+.flow>div:first-child{border-left:0;padding-left:0}
+.flow .st{font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;color:#6B7590}
+.flow h3{margin:6px 0 8px;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.flow .term{display:inline-block;margin:0 0 10px;padding:1px 8px;background:#F0F2F6;font-size:11px;font-weight:700}
+.flow p{margin:0;font-size:13px;line-height:1.8}
+.flow .ask{margin-top:12px;padding-top:10px;border-top:1px dashed #D9DDE5;font-size:12px;color:#4A5370}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #E3E6EC;border-left:1px solid #E3E6EC}
+.kpis>div{padding:24px 24px 26px;border-right:1px solid #E3E6EC;border-bottom:1px solid #E3E6EC}
+.kpis .k{font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;color:#6B7590}
+.kpis h3{margin:4px 0 6px;font-size:17px}
+.kpis p{margin:0;font-size:13px;line-height:1.8}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E3E6EC}
+.facts>div{padding:22px 20px 18px 0}
+.facts .l{margin:0;font-size:12px;color:#6B7590}
+.facts .v{margin:2px 0 0;font-family:'Outfit',sans-serif;font-size:34px;font-weight:600;line-height:1.3}
+.facts .v small{font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:500;margin-left:2px}
+.news a{display:grid;grid-template-columns:110px 96px 1fr;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid #E3E6EC;text-decoration:none}
+.news a:hover span:last-child{text-decoration:underline}
+.tag{display:inline-block;padding:0 8px;border:1px solid #C9CFDA;font-size:11px;text-align:center}
 .fnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.fnav p{margin:0 0 10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;color:#8FA3C0}
-.fnav a{display:block;padding:4px 0;font-size:14px;text-decoration:none;color:#fff}
-.fnav a:hover{color:#8ED3DC}
-@media (max-width:900px){
+.fnav p{margin:0 0 10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;color:#9AA3B8}
+.fnav a{display:block;padding:3px 0;font-size:14px;text-decoration:none}
+.fnav a:hover{text-decoration:underline}
+@media (max-width:980px){
  .gnav{display:none}.menu{display:block}
- .hero-vis,.scrl{display:none}.hero-sp{display:block !important}
- .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
- .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums>div:nth-child(3){border-left:0}
+ .flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow>div{border-left:0;padding-left:0;border-bottom:1px solid #E3E6EC}
+ .flow>div:nth-child(even){padding-left:16px;border-left:1px solid #E3E6EC}
+ .svc .row{grid-template-columns:48px 1fr;gap:10px 18px}.svc .row>*:nth-child(n+3){grid-column:2}
+ .hero-grid{grid-template-columns:1fr !important}
 }
-@media (max-width:640px){
- .wrap{padding:0 20px}.sec{padding:80px 0}
- .grid3{grid-template-columns:minmax(0,1fr)}
- .news a{grid-template-columns:1fr;gap:4px}
+@media (max-width:720px){
+ .wrap{padding:0 20px}.sec{padding:72px 0}
+ .shead{grid-template-columns:1fr;gap:10px;margin-bottom:32px}
+ .flow{grid-template-columns:1fr}.flow>div:nth-child(even){padding-left:0;border-left:0}
+ .kpis{grid-template-columns:1fr}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .news a{grid-template-columns:1fr;gap:2px}
  .fnav{grid-template-columns:repeat(2,minmax(0,1fr))}
- .split{flex-direction:column !important;align-items:stretch !important}
+ .two{flex-direction:column !important;align-items:stretch !important;gap:20px !important}
+ .rpt th,.rpt td{padding:8px 6px;white-space:nowrap;font-size:12px}
 }
-</style>
-</head><body>
-<div style="position:absolute;inset:0 0 auto 0;height:0"></div>
-<header class="hd"><div class="in">
-<a href="./" style="display:block"><img src="logo.png" alt="Liberty株式会社" style="height:32px;width:auto;display:block"></a>
+@media (max-width:980px){.two[style*='margin-left:280px'],.news[style*='margin-left'],.rc{margin-left:0 !important}}</style>
+</head><body><header class="hd"><div class="in">
+<a href="./" style="display:block"><img src="logo.png" alt="Liberty株式会社" style="height:28px;width:auto;display:block"></a>
 <nav class="gnav" aria-label="メインメニュー"><a href="business/">事業内容</a><a href="service/">サービス</a><a href="cases/">事例</a><a href="news/">お知らせ</a><a href="company/">会社概要</a><a href="recruit/">採用</a><a class="cta-s" href="contact/">お問い合わせ</a></nav>
 <details class="menu"><summary aria-label="メニューを開く">MENU</summary><nav class="panel" aria-label="メニュー"><a href="business/">事業内容</a><a href="service/">サービス</a><a href="cases/">事例</a><a href="news/">お知らせ</a><a href="company/">会社概要</a><a href="recruit/">採用</a><a href="service/#form">無料商圏診断</a><a href="contact/">お問い合わせ</a></nav></details>
 </div></header>
 <main>
-<section style="position:relative;overflow:hidden;min-height:min(760px,92vh);display:flex;align-items:center;background:linear-gradient(180deg,#F6F9FC 0%,#fff 100%)">
-<svg class="hero-vis" aria-hidden="true" viewBox="0 0 800 760" preserveAspectRatio="xMaxYMid slice" style="position:absolute;right:0;top:0;width:62%;height:100%">
-<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3AA6B5"/><stop offset=".55" stop-color="#1B3676"/><stop offset="1" stop-color="#1C2353"/></linearGradient>
-<pattern id="hd" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#fff" opacity=".28"/></pattern>
-<clipPath id="hc"><path d="M800 0H330C240 160 200 420 330 760H800z"/></clipPath></defs>
-<path d="M800 0H330C240 160 200 420 330 760H800z" fill="url(#hg)"/>
-<g clip-path="url(#hc)"><rect width="800" height="760" fill="url(#hd)"/>
-<g fill="none" stroke="#fff"><circle cx="560" cy="380" r="250" stroke-opacity=".18"/><circle cx="560" cy="380" r="180" stroke-opacity=".28" stroke-dasharray="6 8"/><circle cx="560" cy="380" r="110" stroke-opacity=".5"/></g>
-<circle cx="560" cy="380" r="110" fill="#fff" fill-opacity=".08"/>
-<path d="M560 318c-22 0-38 16-38 35 0 28 38 64 38 64s38-36 38-64c0-19-16-35-38-35z" fill="#DE4F5A"/><circle cx="560" cy="353" r="13" fill="#fff"/>
-<g fill="#fff"><circle cx="470" cy="300" r="5"/><circle cx="650" cy="450" r="5"/><circle cx="640" cy="300" r="5"/><circle cx="480" cy="460" r="5"/><circle cx="700" cy="380" r="4" opacity=".7"/><circle cx="420" cy="390" r="4" opacity=".7"/></g>
-<g transform="translate(600 560)"><rect width="150" height="110" rx="14" fill="#fff"/><text x="16" y="28" font-family="Noto Sans JP" font-size="12" font-weight="700" fill="#1C2353">客数の差</text><text x="16" y="70" font-family="Outfit, sans-serif" font-size="38" font-weight="800" fill="#DE4F5A">+18%</text><text x="16" y="94" font-family="Noto Sans JP" font-size="10" fill="#5B6785">施策店 − 比較店（見本）</text></g>
-<g transform="translate(420 120)" fill="#fff"><rect x="0" y="40" width="16" height="40" rx="3" opacity=".5"/><rect x="24" y="24" width="16" height="56" rx="3" opacity=".7"/><rect x="48" y="0" width="16" height="80" rx="3"/></g>
-</g></svg>
-<div class="wrap" style="position:relative;width:100%">
-<div style="max-width:560px;padding:80px 0">
-<p style="margin:0 0 20px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;letter-spacing:.3em;color:#3AA6B5">LIBERTY INC.</p>
-<h1 class="mincho" style="margin:0;font-size:clamp(34px,4.6vw,60px);line-height:1.45;color:#1C2353">店舗の集客を、<br><span style="color:#1B3676">数字で管理する。</span></h1>
-<p style="margin:26px 0 34px;font-size:15px;line-height:2.1">商圏の中で来店をつくり、数字で証明し、<br>口コミという資産として残す。<br>お店と同じ数字を見ながら、次の一手を決めていきます。</p>
-<svg class="hero-sp" aria-hidden="true" viewBox="0 0 360 150" style="display:none;width:100%;height:auto;margin:0 0 26px;border-radius:18px"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3AA6B5"/><stop offset="1" stop-color="#1C2353"/></linearGradient></defs><rect width="360" height="150" rx="18" fill="url(#sg)"/><g fill="#fff" opacity=".25"><circle cx="10" cy="10" r="1.4"/><circle cx="10" cy="30" r="1.4"/><circle cx="10" cy="50" r="1.4"/><circle cx="10" cy="70" r="1.4"/><circle cx="10" cy="90" r="1.4"/><circle cx="10" cy="110" r="1.4"/><circle cx="10" cy="130" r="1.4"/><circle cx="30" cy="10" r="1.4"/><circle cx="30" cy="30" r="1.4"/><circle cx="30" cy="50" r="1.4"/><circle cx="30" cy="70" r="1.4"/><circle cx="30" cy="90" r="1.4"/><circle cx="30" cy="110" r="1.4"/><circle cx="30" cy="130" r="1.4"/><circle cx="50" cy="10" r="1.4"/><circle cx="50" cy="30" r="1.4"/><circle cx="50" cy="50" r="1.4"/><circle cx="50" cy="70" r="1.4"/><circle cx="50" cy="90" r="1.4"/><circle cx="50" cy="110" r="1.4"/><circle cx="50" cy="130" r="1.4"/><circle cx="70" cy="10" r="1.4"/><circle cx="70" cy="30" r="1.4"/><circle cx="70" cy="50" r="1.4"/><circle cx="70" cy="70" r="1.4"/><circle cx="70" cy="90" r="1.4"/><circle cx="70" cy="110" r="1.4"/><circle cx="70" cy="130" r="1.4"/><circle cx="90" cy="10" r="1.4"/><circle cx="90" cy="30" r="1.4"/><circle cx="90" cy="50" r="1.4"/><circle cx="90" cy="70" r="1.4"/><circle cx="90" cy="90" r="1.4"/><circle cx="90" cy="110" r="1.4"/><circle cx="90" cy="130" r="1.4"/><circle cx="110" cy="10" r="1.4"/><circle cx="110" cy="30" r="1.4"/><circle cx="110" cy="50" r="1.4"/><circle cx="110" cy="70" r="1.4"/><circle cx="110" cy="90" r="1.4"/><circle cx="110" cy="110" r="1.4"/><circle cx="110" cy="130" r="1.4"/><circle cx="130" cy="10" r="1.4"/><circle cx="130" cy="30" r="1.4"/><circle cx="130" cy="50" r="1.4"/><circle cx="130" cy="70" r="1.4"/><circle cx="130" cy="90" r="1.4"/><circle cx="130" cy="110" r="1.4"/><circle cx="130" cy="130" r="1.4"/><circle cx="150" cy="10" r="1.4"/><circle cx="150" cy="30" r="1.4"/><circle cx="150" cy="50" r="1.4"/><circle cx="150" cy="70" r="1.4"/><circle cx="150" cy="90" r="1.4"/><circle cx="150" cy="110" r="1.4"/><circle cx="150" cy="130" r="1.4"/><circle cx="170" cy="10" r="1.4"/><circle cx="170" cy="30" r="1.4"/><circle cx="170" cy="50" r="1.4"/><circle cx="170" cy="70" r="1.4"/><circle cx="170" cy="90" r="1.4"/><circle cx="170" cy="110" r="1.4"/><circle cx="170" cy="130" r="1.4"/><circle cx="190" cy="10" r="1.4"/><circle cx="190" cy="30" r="1.4"/><circle cx="190" cy="50" r="1.4"/><circle cx="190" cy="70" r="1.4"/><circle cx="190" cy="90" r="1.4"/><circle cx="190" cy="110" r="1.4"/><circle cx="190" cy="130" r="1.4"/><circle cx="210" cy="10" r="1.4"/><circle cx="210" cy="30" r="1.4"/><circle cx="210" cy="50" r="1.4"/><circle cx="210" cy="70" r="1.4"/><circle cx="210" cy="90" r="1.4"/><circle cx="210" cy="110" r="1.4"/><circle cx="210" cy="130" r="1.4"/><circle cx="230" cy="10" r="1.4"/><circle cx="230" cy="30" r="1.4"/><circle cx="230" cy="50" r="1.4"/><circle cx="230" cy="70" r="1.4"/><circle cx="230" cy="90" r="1.4"/><circle cx="230" cy="110" r="1.4"/><circle cx="230" cy="130" r="1.4"/><circle cx="250" cy="10" r="1.4"/><circle cx="250" cy="30" r="1.4"/><circle cx="250" cy="50" r="1.4"/><circle cx="250" cy="70" r="1.4"/><circle cx="250" cy="90" r="1.4"/><circle cx="250" cy="110" r="1.4"/><circle cx="250" cy="130" r="1.4"/><circle cx="270" cy="10" r="1.4"/><circle cx="270" cy="30" r="1.4"/><circle cx="270" cy="50" r="1.4"/><circle cx="270" cy="70" r="1.4"/><circle cx="270" cy="90" r="1.4"/><circle cx="270" cy="110" r="1.4"/><circle cx="270" cy="130" r="1.4"/><circle cx="290" cy="10" r="1.4"/><circle cx="290" cy="30" r="1.4"/><circle cx="290" cy="50" r="1.4"/><circle cx="290" cy="70" r="1.4"/><circle cx="290" cy="90" r="1.4"/><circle cx="290" cy="110" r="1.4"/><circle cx="290" cy="130" r="1.4"/><circle cx="310" cy="10" r="1.4"/><circle cx="310" cy="30" r="1.4"/><circle cx="310" cy="50" r="1.4"/><circle cx="310" cy="70" r="1.4"/><circle cx="310" cy="90" r="1.4"/><circle cx="310" cy="110" r="1.4"/><circle cx="310" cy="130" r="1.4"/><circle cx="330" cy="10" r="1.4"/><circle cx="330" cy="30" r="1.4"/><circle cx="330" cy="50" r="1.4"/><circle cx="330" cy="70" r="1.4"/><circle cx="330" cy="90" r="1.4"/><circle cx="330" cy="110" r="1.4"/><circle cx="330" cy="130" r="1.4"/><circle cx="350" cy="10" r="1.4"/><circle cx="350" cy="30" r="1.4"/><circle cx="350" cy="50" r="1.4"/><circle cx="350" cy="70" r="1.4"/><circle cx="350" cy="90" r="1.4"/><circle cx="350" cy="110" r="1.4"/><circle cx="350" cy="130" r="1.4"/></g><g fill="none" stroke="#fff"><circle cx="120" cy="75" r="60" stroke-opacity=".3" stroke-dasharray="4 6"/><circle cx="120" cy="75" r="34" stroke-opacity=".6"/></g><path d="M120 50c-11 0-19 8-19 17 0 14 19 31 19 31s19-17 19-31c0-9-8-17-19-17z" fill="#DE4F5A"/><circle cx="120" cy="67" r="6" fill="#fff"/><rect x="212" y="38" width="120" height="76" rx="12" fill="#fff"/><text x="226" y="60" font-size="11" font-weight="700" fill="#1C2353">客数の差（見本）</text><text x="226" y="98" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="#DE4F5A">+18%</text></svg>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="pill" href="business/">事業内容<i>→</i></a><a class="pill" href="recruit/">採用情報<i>→</i></a><a class="pill coral" href="service/#form">無料商圏診断<i>→</i></a></div>
-</div></div>
-<p class="scrl" aria-hidden="true" style="position:absolute;left:32px;bottom:28px;margin:0;font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:.3em;color:#8FA3C0;writing-mode:vertical-rl">SCROLL</p>
-</section>
-
-<section class="sec" id="vision" style="background:linear-gradient(120deg,#EAF4F8 0%,#F7F9FC 60%,#fff 100%)">
-<div class="wrap split" style="display:flex;gap:64px;align-items:center">
-<div style="flex:1 1 50%"><p class="lbl">VISION</p>
-<h2 class="h2 mincho">心震える瞬間を、<br><span style="color:#3AA6B5">街に増やす。</span></h2></div>
-<div style="flex:1 1 50%"><p style="margin:0 0 26px;font-size:15px;line-height:2.1">心が震える店が、ちゃんと見つかり、ちゃんと選ばれる世の中へ。<br>そのためにLibertyは、届ける相手と回数を始める前に数字で決め、来店したかを売上と客数で確かめます。効かなかったときも、その理由を数字で残し、次に活かします。</p>
-<a class="pill" href="company/#mvv">私たちについて<i>→</i></a></div>
-</div></section>
-
-<section class="sec" id="service">
+<section style="padding:72px 0 64px">
 <div class="wrap">
-<div style="text-align:center;margin-bottom:56px"><p class="lbl" style="justify-content:center">SERVICE</p><h2 class="h2 mincho">Libertyが提供するサービス</h2>
-<p style="margin:16px auto 0;max-width:640px">まとめてのご依頼も、必要なものだけのご依頼も受け付けています。</p></div>
-<div class="grid3"><a class="scard" href="service/"><div class="th"><svg viewBox="0 0 320 200" role="img" aria-hidden="true"><defs><linearGradient id="g4368" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3676"/><stop offset="1" stop-color="#3AA6B5"/></linearGradient></defs><rect width="320" height="200" fill="url(#g4368)"/><circle cx="14" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="14" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="14" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="14" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="14" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="14" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="14" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="14" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="14" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="36" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="58" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="80" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="102" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="124" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="146" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="168" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="190" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="212" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="234" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="256" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="278" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="14" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="36" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="58" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="80" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="102" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="124" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="146" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="168" r="1.4" fill="#fff" opacity=".35"/><circle cx="300" cy="190" r="1.4" fill="#fff" opacity=".35"/><circle cx="160" cy="104" r="70" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 6"/><circle cx="160" cy="104" r="44" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".7"/><path d="M160 74c-11 0-19 8-19 18 0 14 19 32 19 32s19-18 19-32c0-10-8-18-19-18z" fill="#DE4F5A"/><circle cx="160" cy="92" r="7" fill="#fff"/><g fill="#fff"><rect x="236" y="120" width="12" height="40" rx="2" opacity=".6"/><rect x="254" y="100" width="12" height="60" rx="2" opacity=".8"/><rect x="272" y="76" width="12" height="84" rx="2"/></g></svg></div><h3>店舗集客パッケージ</h3><p>商圏の設計、来店動画、位置情報の広告、Googleマップ整備、効果検証までを一つにまとめた主力サービス。1店舗あたり月6万円から。</p><span class="go">詳しく見る →</span></a><a class="scard" href="business/#single"><div class="th"><svg viewBox="0 0 320 200" role="img" aria-hidden="true"><defs><linearGradient id="g97358" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF3FB"/><stop offset="1" stop-color="#CFE6F0"/></linearGradient></defs><rect width="320" height="200" fill="url(#g97358)"/><g stroke="#9FC3D8" stroke-width="6" fill="none"><path d="M0 60h320M0 140h320M90 0v200M220 0v200"/></g><circle cx="160" cy="100" r="62" fill="#3AA6B5" fill-opacity=".18" stroke="#3AA6B5" stroke-width="2"/><circle cx="160" cy="100" r="30" fill="#3AA6B5" fill-opacity=".3"/><path d="M160 76c-9 0-16 7-16 15 0 12 16 27 16 27s16-15 16-27c0-8-7-15-16-15z" fill="#1C2353"/><circle cx="160" cy="91" r="6" fill="#fff"/><g fill="#DE4F5A"><circle cx="120" cy="70" r="5"/><circle cx="205" cy="128" r="5"/><circle cx="198" cy="66" r="5"/><circle cx="118" cy="132" r="5"/></g></svg></div><h3>ジオターゲット広告の運用</h3><p>お店に来られる距離にいる人に絞って広告を出し、届ける範囲と回数を数字で決めて運用します。</p><span class="go">詳しく見る →</span></a><a class="scard" href="business/#single"><div class="th"><svg viewBox="0 0 320 200" role="img" aria-hidden="true"><defs><linearGradient id="g23781" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4EC"/><stop offset="1" stop-color="#FBE0D2"/></linearGradient></defs><rect width="320" height="200" fill="url(#g23781)"/><rect x="110" y="22" width="100" height="168" rx="16" fill="#1C2353"/><rect x="117" y="34" width="86" height="144" rx="8" fill="#fff"/><rect x="123" y="42" width="74" height="46" rx="6" fill="#F5B38F"/><rect x="123" y="96" width="60" height="7" rx="3" fill="#1C2353"/><rect x="123" y="109" width="74" height="5" rx="2" fill="#C9D1E0"/><rect x="123" y="119" width="66" height="5" rx="2" fill="#C9D1E0"/><rect x="123" y="150" width="74" height="18" rx="9" fill="#DE4F5A"/><rect x="40" y="70" width="52" height="36" rx="8" fill="#fff" stroke="#F5B38F"/><rect x="228" y="100" width="52" height="36" rx="8" fill="#fff" stroke="#F5B38F"/></svg></div><h3>LP（店舗ページ）制作</h3><p>広告や動画から来た人が、そのまま予約・来店に進めるお店専用のページをつくります。</p><span class="go">詳しく見る →</span></a><a class="scard" href="business/#single"><div class="th"><svg viewBox="0 0 320 200" role="img" aria-hidden="true"><defs><linearGradient id="g55309" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF7EF"/><stop offset="1" stop-color="#D4ECD9"/></linearGradient></defs><rect width="320" height="200" fill="url(#g55309)"/><rect x="60" y="30" width="200" height="140" rx="14" fill="#fff"/><rect x="60" y="30" width="200" height="60" rx="14" fill="#BFE2C8"/><path d="M160 46c-8 0-14 6-14 13 0 10 14 24 14 24s14-14 14-24c0-7-6-13-14-13z" fill="#DE4F5A"/><rect x="76" y="102" width="90" height="8" rx="4" fill="#1C2353"/><g fill="#F2B233"><path d="M80 124l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M100 124l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M120 124l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M140 124l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g><rect x="76" y="150" width="120" height="6" rx="3" fill="#C9D1E0"/><rect x="206" y="118" width="40" height="40" rx="20" fill="#1C2353"/><path d="M216 138l6 6 12-12" stroke="#fff" stroke-width="4" fill="none"/></svg></div><h3>MEO整理代行</h3><p>Googleマップの店舗情報・写真・メニューを整え、口コミへの返信まで代わりに行います。</p><span class="go">詳しく見る →</span></a><a class="scard" href="business/#single"><div class="th"><svg viewBox="0 0 320 200" role="img" aria-hidden="true"><defs><linearGradient id="g23947" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1EEFB"/><stop offset="1" stop-color="#DDD6F5"/></linearGradient></defs><rect width="320" height="200" fill="url(#g23947)"/><rect x="50" y="40" width="160" height="44" rx="22" fill="#fff"/><rect x="66" y="56" width="110" height="8" rx="4" fill="#C9D1E0"/><rect x="110" y="100" width="170" height="64" rx="18" fill="#1C2353"/><rect x="126" y="116" width="80" height="8" rx="4" fill="#fff"/><rect x="126" y="132" width="130" height="6" rx="3" fill="#8ED3DC"/><rect x="126" y="144" width="100" height="6" rx="3" fill="#8ED3DC"/><circle cx="262" cy="62" r="20" fill="#7B6CD9"/><text x="262" y="68" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#fff">AI</text></svg></div><h3>AI対策代行</h3><p>ChatGPTやGoogleのAIに聞かれたとき、お店が正しく紹介されるように情報を整え、毎月点検します。</p><span class="go">詳しく見る →</span></a><a class="scard" href="business/#single"><div class="th"><svg viewBox="0 0 320 200" role="img" aria-hidden="true"><defs><linearGradient id="g81375" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF0FA"/><stop offset="1" stop-color="#D3DEF2"/></linearGradient></defs><rect width="320" height="200" fill="url(#g81375)"/><g fill="#1B3676"><ellipse cx="110" cy="62" rx="50" ry="14"/><path d="M60 62v30c0 8 22 14 50 14s50-6 50-14V62c0 8-22 14-50 14S60 70 60 62z" opacity=".85"/><path d="M60 100v30c0 8 22 14 50 14s50-6 50-14v-30c0 8-22 14-50 14s-50-6-50-14z" opacity=".7"/></g><rect x="184" y="48" width="100" height="104" rx="12" fill="#fff"/><g fill="#3AA6B5"><rect x="198" y="120" width="12" height="20" rx="2"/><rect x="216" y="104" width="12" height="36" rx="2"/><rect x="234" y="90" width="12" height="50" rx="2"/><rect x="252" y="72" width="12" height="68" rx="2" fill="#DE4F5A"/></g><path d="M160 100h24" stroke="#1B3676" stroke-width="3" stroke-dasharray="4 4"/></svg></div><h3>データベース化</h3><p>売上・客数・広告・口コミの数字を一か所にまとめ、どの店に何が効いたかを会社に貯めます。</p><span class="go">詳しく見る →</span></a></div>
-<p style="text-align:center;margin:56px 0 0"><a class="pill dark" href="business/">事業内容一覧を見る<i>→</i></a></p>
+<div class="hero-grid" style="display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center">
+<div>
+<p style="margin:0 0 22px;font-size:13px;color:#6B7590">Liberty株式会社（リバティ）</p>
+<h1 class="mincho" style="margin:0;font-size:clamp(34px,4.4vw,54px);line-height:1.5">店舗の集客を、<br>数字で管理する。</h1>
+<p style="margin:24px 0 0;max-width:520px;line-height:2">商圏の中で来店をつくり、数字で証明し、口コミという資産として残す。広告・動画・Googleマップ・SNSを、お店と同じ売上と客数の数字で管理する会社です。</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:32px"><a class="btn fill" href="business/">事業内容</a><a class="btn red" href="service/#form">無料商圏診断</a></div>
+</div>
+<div><div class="rpt" aria-label="週次レポートの見本">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:14px 14px 10px;border-bottom:1px solid #D9DDE5">
+<p style="margin:0;font-size:13px;font-weight:700">週次レポート　客数の比較</p><p style="margin:0;font-size:11px;color:#6B7590">見本・数値は架空です</p></div>
+<table><thead><tr><th>期間</th><th>施策店</th><th>比較店</th><th>差</th><th style="text-align:left">差の推移</th></tr></thead><tbody><tr><td>1週目</td><td>412</td><td>405</td><td style="font-weight:700;color:#1C2353">+1.7%</td><td style="width:32%"><span style="display:block;height:8px;background:#E8EBF1"><span style="display:block;height:8px;width:9%;background:#1C2353"></span></span></td></tr><tr><td>2週目</td><td>428</td><td>410</td><td style="font-weight:700;color:#1C2353">+4.4%</td><td style="width:32%"><span style="display:block;height:8px;background:#E8EBF1"><span style="display:block;height:8px;width:22%;background:#1C2353"></span></span></td></tr><tr><td>3週目</td><td>455</td><td>404</td><td style="font-weight:700;color:#C8424D">+12.6%</td><td style="width:32%"><span style="display:block;height:8px;background:#E8EBF1"><span style="display:block;height:8px;width:63%;background:#1C2353"></span></span></td></tr><tr><td>4週目</td><td>470</td><td>411</td><td style="font-weight:700;color:#C8424D">+14.4%</td><td style="width:32%"><span style="display:block;height:8px;background:#E8EBF1"><span style="display:block;height:8px;width:72%;background:#1C2353"></span></span></td></tr><tr><td>5週目</td><td>489</td><td>408</td><td style="font-weight:700;color:#C8424D">+19.9%</td><td style="width:32%"><span style="display:block;height:8px;background:#E8EBF1"><span style="display:block;height:8px;width:99%;background:#1C2353"></span></span></td></tr><tr><td>6週目</td><td>502</td><td>409</td><td style="font-weight:700;color:#C8424D">+22.7%</td><td style="width:32%"><span style="display:block;height:8px;background:#E8EBF1"><span style="display:block;height:8px;width:100%;background:#1C2353"></span></span></td></tr></tbody></table>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #D9DDE5;font-size:12px">
+<div style="padding:10px 14px"><span style="color:#6B7590">届いた人数</span><br><b class="en" style="font-size:18px">18,400</b> 人</div>
+<div style="padding:10px 14px;border-left:1px solid #EEF0F4"><span style="color:#6B7590">平均接触回数</span><br><b class="en" style="font-size:18px">2.8</b> 回</div>
+<div style="padding:10px 14px;border-left:1px solid #EEF0F4"><span style="color:#6B7590">口コミ増加</span><br><b class="en" style="font-size:18px">+36</b> 件</div>
+</div></div></div>
+</div>
+<div class="facts" style="margin-top:64px">
+<div><p class="l">設立</p><p class="v">2021<small>年</small></p></div>
+<div><p class="l">対応エリア</p><p class="v" style="font-family:'Noto Sans JP';font-size:28px;font-weight:700">全国</p></div>
+<div><p class="l">メンバー（業務委託含む）</p><p class="v">15<small>名</small></p></div>
+<div><p class="l">店舗集客パッケージ</p><p class="v">6<small>万円〜／店・月</small></p></div>
+</div>
 </div></section>
 
-<section class="sec" id="tech" style="background:#F6F8FB">
-<div class="wrap split" style="display:flex;gap:56px;align-items:flex-start">
-<div style="flex:1 1 38%"><p class="lbl">TECHNOLOGY</p><h2 class="h2 mincho">Libertyの<br>テクノロジー</h2>
-<p style="margin:22px 0 0;line-height:2.05">AIと自社ツールで、集客の設計から効果の検証までの手間を減らし、店舗ごとの数字を会社に貯めていきます。</p></div>
-<div style="flex:1 1 62%;display:grid;gap:20px">
-<a class="scard" href="business/#creator" style="display:flex;gap:22px;align-items:center;background:#fff;padding:18px;border-radius:18px"><div class="th" style="flex:0 0 44%"><svg viewBox="0 0 320 200" role="img" aria-hidden="true"><defs><linearGradient id="g17619" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111318"/><stop offset="1" stop-color="#2A2E38"/></linearGradient></defs><rect width="320" height="200" fill="url(#g17619)"/><rect x="40" y="36" width="70" height="128" rx="12" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".5"/><rect x="125" y="36" width="70" height="128" rx="12" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".5"/><rect x="210" y="36" width="70" height="128" rx="12" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".5"/><g font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="#E23B3B"><text x="50" y="56">01</text><text x="135" y="56">02</text><text x="220" y="56">03</text></g><g fill="#fff" opacity=".8"><rect x="50" y="130" width="50" height="6" rx="3"/><rect x="135" y="130" width="50" height="6" rx="3"/><rect x="220" y="130" width="50" height="6" rx="3"/></g><path d="M68 88l18 10-18 10z" fill="#fff"/><path d="M153 88l18 10-18 10z" fill="#fff"/><path d="M238 88l18 10-18 10z" fill="#fff"/></svg></div><div><p style="margin:0 0 4px;font-family:'Outfit',sans-serif;font-size:12px;letter-spacing:.2em;color:#E23B3B;font-weight:700">TOOL</p><h3 style="margin:0 0 6px">Liberclip（リバクリップ）</h3><p>店名と場所を入れると、台本・絵コンテ・撮る順番・投稿文までまとめて作る、クリエイター向けの店舗動画の台本ツール。</p></div></a>
-<a class="scard" href="business/#single" style="display:flex;gap:22px;align-items:center;background:#fff;padding:18px;border-radius:18px"><div class="th" style="flex:0 0 44%"><svg viewBox="0 0 320 200" role="img" aria-hidden="true"><defs><linearGradient id="g81375" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF0FA"/><stop offset="1" stop-color="#D3DEF2"/></linearGradient></defs><rect width="320" height="200" fill="url(#g81375)"/><g fill="#1B3676"><ellipse cx="110" cy="62" rx="50" ry="14"/><path d="M60 62v30c0 8 22 14 50 14s50-6 50-14V62c0 8-22 14-50 14S60 70 60 62z" opacity=".85"/><path d="M60 100v30c0 8 22 14 50 14s50-6 50-14v-30c0 8-22 14-50 14s-50-6-50-14z" opacity=".7"/></g><rect x="184" y="48" width="100" height="104" rx="12" fill="#fff"/><g fill="#3AA6B5"><rect x="198" y="120" width="12" height="20" rx="2"/><rect x="216" y="104" width="12" height="36" rx="2"/><rect x="234" y="90" width="12" height="50" rx="2"/><rect x="252" y="72" width="12" height="68" rx="2" fill="#DE4F5A"/></g><path d="M160 100h24" stroke="#1B3676" stroke-width="3" stroke-dasharray="4 4"/></svg></div><div><p style="margin:0 0 4px;font-family:'Outfit',sans-serif;font-size:12px;letter-spacing:.2em;color:#3AA6B5;font-weight:700">DATA</p><h3 style="margin:0 0 6px">集客データの一元管理</h3><p>商圏・広告・口コミ・売上の数字をひとつにまとめ、施策した店と比べる店の差を毎月AIが読み取り、次に変えることを洗い出します。</p></div></a>
+<section class="sec" id="vision"><div class="wrap">
+<div class="shead"><p class="no">01<b>VISION</b></p><div><h2 class="mincho">心震える瞬間を、<br>街に増やす。</h2></div></div>
+<div class="two" style="display:flex;gap:56px;margin-left:280px">
+<p style="margin:0;flex:1">心が震える店が、ちゃんと見つかり、ちゃんと選ばれる。そのためにLibertyは、届ける相手と回数を始める前に数字で決め、来店したかを売上と客数で確かめます。</p>
+<p style="margin:0;flex:1">集客がうまくいかないこと自体を悪いとは考えていません。効かなかったときも、業態・価格帯・範囲など、その理由を数字で残し、次の判断に使える形で会社に貯めていきます。<br><a href="company/#mvv" style="font-weight:700">理念を見る →</a></p>
 </div></div></section>
 
-<section class="sec" style="padding:80px 0">
-<div class="wrap"><div class="nums">
-<div><p style="margin:0;font-size:13px;font-weight:700;color:#5B6785">設立</p><p style="margin:0;font-family:'Outfit',sans-serif;font-size:44px;font-weight:700;color:#1C2353">2021<span style="font-size:16px;font-family:'Noto Sans JP'"> 年</span></p></div>
-<div><p style="margin:0;font-size:13px;font-weight:700;color:#5B6785">対応エリア</p><p class="mincho" style="margin:0;font-size:40px;color:#1C2353">全国</p></div>
-<div><p style="margin:0;font-size:13px;font-weight:700;color:#5B6785">メンバー</p><p style="margin:0;font-family:'Outfit',sans-serif;font-size:44px;font-weight:700;color:#1C2353">15<span style="font-size:16px;font-family:'Noto Sans JP'"> 名</span></p><p style="margin:0;font-size:11px;color:#5B6785">社員・業務委託・アルバイト含む</p></div>
-<div><p style="margin:0;font-size:13px;font-weight:700;color:#5B6785">1店舗あたりの月額</p><p style="margin:0;font-family:'Outfit',sans-serif;font-size:44px;font-weight:700;color:#1C2353">6<span style="font-size:16px;font-family:'Noto Sans JP'"> 万円〜</span></p></div>
-</div></div></section>
-
-<section class="sec" id="recruit" style="padding-top:40px">
-<div class="wrap">
-<div class="split" style="display:flex;gap:32px;align-items:flex-end;justify-content:space-between;margin-bottom:36px">
-<div><p class="lbl">RECRUIT</p><h2 class="h2 mincho">作って終わりにせず、<br>数字を見て次を決める<br>仲間を募集しています</h2></div>
-<a class="pill dark" href="recruit/">採用情報へ<i>→</i></a></div>
-<a href="recruit/" style="display:block;border-radius:22px;overflow:hidden;text-decoration:none">
-<div style="position:relative;padding:56px clamp(24px,5vw,64px);background:linear-gradient(120deg,#1C2353 0%,#1B3676 55%,#3AA6B5 100%);color:#fff">
-<svg aria-hidden="true" viewBox="0 0 400 200" style="position:absolute;right:0;top:0;height:100%;opacity:.25"><g fill="#fff"><circle cx="10" cy="10" r="2"/><circle cx="10" cy="34" r="2"/><circle cx="10" cy="58" r="2"/><circle cx="10" cy="82" r="2"/><circle cx="10" cy="106" r="2"/><circle cx="10" cy="130" r="2"/><circle cx="10" cy="154" r="2"/><circle cx="10" cy="178" r="2"/><circle cx="34" cy="10" r="2"/><circle cx="34" cy="34" r="2"/><circle cx="34" cy="58" r="2"/><circle cx="34" cy="82" r="2"/><circle cx="34" cy="106" r="2"/><circle cx="34" cy="130" r="2"/><circle cx="34" cy="154" r="2"/><circle cx="34" cy="178" r="2"/><circle cx="58" cy="10" r="2"/><circle cx="58" cy="34" r="2"/><circle cx="58" cy="58" r="2"/><circle cx="58" cy="82" r="2"/><circle cx="58" cy="106" r="2"/><circle cx="58" cy="130" r="2"/><circle cx="58" cy="154" r="2"/><circle cx="58" cy="178" r="2"/><circle cx="82" cy="10" r="2"/><circle cx="82" cy="34" r="2"/><circle cx="82" cy="58" r="2"/><circle cx="82" cy="82" r="2"/><circle cx="82" cy="106" r="2"/><circle cx="82" cy="130" r="2"/><circle cx="82" cy="154" r="2"/><circle cx="82" cy="178" r="2"/><circle cx="106" cy="10" r="2"/><circle cx="106" cy="34" r="2"/><circle cx="106" cy="58" r="2"/><circle cx="106" cy="82" r="2"/><circle cx="106" cy="106" r="2"/><circle cx="106" cy="130" r="2"/><circle cx="106" cy="154" r="2"/><circle cx="106" cy="178" r="2"/><circle cx="130" cy="10" r="2"/><circle cx="130" cy="34" r="2"/><circle cx="130" cy="58" r="2"/><circle cx="130" cy="82" r="2"/><circle cx="130" cy="106" r="2"/><circle cx="130" cy="130" r="2"/><circle cx="130" cy="154" r="2"/><circle cx="130" cy="178" r="2"/><circle cx="154" cy="10" r="2"/><circle cx="154" cy="34" r="2"/><circle cx="154" cy="58" r="2"/><circle cx="154" cy="82" r="2"/><circle cx="154" cy="106" r="2"/><circle cx="154" cy="130" r="2"/><circle cx="154" cy="154" r="2"/><circle cx="154" cy="178" r="2"/><circle cx="178" cy="10" r="2"/><circle cx="178" cy="34" r="2"/><circle cx="178" cy="58" r="2"/><circle cx="178" cy="82" r="2"/><circle cx="178" cy="106" r="2"/><circle cx="178" cy="130" r="2"/><circle cx="178" cy="154" r="2"/><circle cx="178" cy="178" r="2"/><circle cx="202" cy="10" r="2"/><circle cx="202" cy="34" r="2"/><circle cx="202" cy="58" r="2"/><circle cx="202" cy="82" r="2"/><circle cx="202" cy="106" r="2"/><circle cx="202" cy="130" r="2"/><circle cx="202" cy="154" r="2"/><circle cx="202" cy="178" r="2"/><circle cx="226" cy="10" r="2"/><circle cx="226" cy="34" r="2"/><circle cx="226" cy="58" r="2"/><circle cx="226" cy="82" r="2"/><circle cx="226" cy="106" r="2"/><circle cx="226" cy="130" r="2"/><circle cx="226" cy="154" r="2"/><circle cx="226" cy="178" r="2"/><circle cx="250" cy="10" r="2"/><circle cx="250" cy="34" r="2"/><circle cx="250" cy="58" r="2"/><circle cx="250" cy="82" r="2"/><circle cx="250" cy="106" r="2"/><circle cx="250" cy="130" r="2"/><circle cx="250" cy="154" r="2"/><circle cx="250" cy="178" r="2"/><circle cx="274" cy="10" r="2"/><circle cx="274" cy="34" r="2"/><circle cx="274" cy="58" r="2"/><circle cx="274" cy="82" r="2"/><circle cx="274" cy="106" r="2"/><circle cx="274" cy="130" r="2"/><circle cx="274" cy="154" r="2"/><circle cx="274" cy="178" r="2"/><circle cx="298" cy="10" r="2"/><circle cx="298" cy="34" r="2"/><circle cx="298" cy="58" r="2"/><circle cx="298" cy="82" r="2"/><circle cx="298" cy="106" r="2"/><circle cx="298" cy="130" r="2"/><circle cx="298" cy="154" r="2"/><circle cx="298" cy="178" r="2"/><circle cx="322" cy="10" r="2"/><circle cx="322" cy="34" r="2"/><circle cx="322" cy="58" r="2"/><circle cx="322" cy="82" r="2"/><circle cx="322" cy="106" r="2"/><circle cx="322" cy="130" r="2"/><circle cx="322" cy="154" r="2"/><circle cx="322" cy="178" r="2"/><circle cx="346" cy="10" r="2"/><circle cx="346" cy="34" r="2"/><circle cx="346" cy="58" r="2"/><circle cx="346" cy="82" r="2"/><circle cx="346" cy="106" r="2"/><circle cx="346" cy="130" r="2"/><circle cx="346" cy="154" r="2"/><circle cx="346" cy="178" r="2"/><circle cx="370" cy="10" r="2"/><circle cx="370" cy="34" r="2"/><circle cx="370" cy="58" r="2"/><circle cx="370" cy="82" r="2"/><circle cx="370" cy="106" r="2"/><circle cx="370" cy="130" r="2"/><circle cx="370" cy="154" r="2"/><circle cx="370" cy="178" r="2"/><circle cx="394" cy="10" r="2"/><circle cx="394" cy="34" r="2"/><circle cx="394" cy="58" r="2"/><circle cx="394" cy="82" r="2"/><circle cx="394" cy="106" r="2"/><circle cx="394" cy="130" r="2"/><circle cx="394" cy="154" r="2"/><circle cx="394" cy="178" r="2"/></g></svg>
-<div class="split" style="position:relative;display:flex;gap:28px;flex-wrap:wrap">
-<div style="flex:1 1 260px"><p style="margin:0;font-size:13px;opacity:.8">募集職種</p><p style="margin:4px 0 0;font-size:22px;font-weight:900">広告運用・キャスティング</p></div>
-<div style="flex:1 1 260px"><p style="margin:0;font-size:13px;opacity:.8">募集職種</p><p style="margin:4px 0 0;font-size:22px;font-weight:900">動画編集者</p></div>
-<div style="flex:1 1 200px"><p style="margin:0;font-size:13px;opacity:.8">働き方</p><p style="margin:4px 0 0;font-size:18px;font-weight:700">正社員・業務委託／東京（リモートあり）</p></div>
-</div></div></a>
+<section class="sec" id="service"><div class="wrap">
+<div class="shead"><p class="no">02<b>SERVICE</b></p><div><h2 class="mincho">事業内容</h2><p class=lead>まとめてのご依頼も、必要なものだけのご依頼も受け付けています。どのサービスも、最後は売上・客数の数字で振り返ります。</p></div></div>
+<div class="svc"><div class="row"><span class="n">01</span><h3>店舗集客パッケージ<small>主力サービス</small></h3><p>商圏の人数から届ける相手と回数を決め、来店動画と位置情報の広告で届けます。施策した店と比べる店の売上・客数の差で効果を確かめ、毎月レポートにします。</p><div><ul><li>商圏設計・比較店の設定</li><li>来店動画（買い切り）</li><li>位置情報の広告配信</li><li>店舗ページ・Googleマップ整備</li><li>月次レポート・AI分析</li></ul><p class="price">1店舗 月6万円〜（最低6ヶ月）</p></div></div><div class="row"><span class="n">02</span><h3>SNS運用代行<small>Instagram・TikTok</small></h3><p>公式アカウントの企画・撮影・編集・投稿・分析をまとめて行います。再生数ではなく、保存・経路検索・来店につながったかで振り返ります。</p><div><ul><li>月の投稿企画・台本</li><li>撮影・編集</li><li>投稿・コメント対応</li><li>月次の数値振り返り</li></ul><p class="price">1本 5万円〜</p></div></div><div class="row"><span class="n">03</span><h3>インフルエンサー<wbr>キャスティング<small>撮影・動画の買い切り</small></h3><p>お店の商圏に住む人・よく来る人に届くクリエイターを選び、撮影から動画の買い取りまで行います。買い取った動画は広告や複数店舗で使い回せます。</p><div><ul><li>商圏とフォロワーの重なりで人選</li><li>撮影の手配・台本</li><li>動画の買い切り・二次利用</li><li>投稿後の数値回収</li></ul><p class="price">1名 5万円〜</p></div></div><div class="row"><span class="n">04</span><h3>ジオターゲット<wbr>広告の運用<small>位置情報を使った広告</small></h3><p>お店に来られる距離にいる人だけに広告を出します。届ける範囲と回数を先に決め、毎週の数字を見ながら配分を変えます。</p><div><ul><li>配信範囲・回数の設計</li><li>Meta・TikTokなどでの配信</li><li>毎週の配分見直し</li></ul><p class="price">お見積り</p></div></div><div class="row"><span class="n">05</span><h3>LP（店舗ページ）<wbr>制作<small>広告・動画の受け皿</small></h3><p>広告や動画から来た人が、迷わず予約・来店に進めるお店専用のページを作ります。</p><div><ul><li>店舗ページの設計・制作</li><li>予約・地図への導線</li><li>公開後の保守</li></ul><p class="price">お見積り</p></div></div><div class="row"><span class="n">06</span><h3>MEO整理代行<small>Googleマップの整備</small></h3><p>Googleマップの店舗情報・写真・メニュー・営業時間を整え、口コミへの返信まで代わりに行います。</p><div><ul><li>店舗情報の整理・統一</li><li>写真・メニューの更新</li><li>口コミ返信の代行</li></ul><p class="price">お見積り</p></div></div><div class="row"><span class="n">07</span><h3>AI対策代行<small>AI検索に正しく載る</small></h3><p>ChatGPTやGoogleのAIに聞かれたとき、お店が正しく紹介されるように情報を整え、毎月どう答えられているかを点検します。</p><div><ul><li>店舗情報・FAQの整備</li><li>AIでの紹介のされ方の点検</li><li>月次の修正</li></ul><p class="price">お見積り</p></div></div><div class="row"><span class="n">08</span><h3>データベース化<small>数字を会社に貯める</small></h3><p>売上・客数・広告・口コミなど、ばらばらの数字を一か所にまとめ、どの店に何が効いたのかを次の判断に使える形にします。</p><div><ul><li>データの収集・整形</li><li>店舗ごとの比較表</li><li>月次での更新</li></ul><p class="price">お見積り</p></div></div></div>
+<div style="margin-top:32px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="business/">事業内容の詳細</a><a class="btn" href="service/#price">料金を見る</a></div>
 </div></section>
 
-<section class="sec" id="leadership" style="background:linear-gradient(180deg,#fff 0%,#F3F7FB 100%)">
-<div class="wrap split" style="display:flex;gap:64px;align-items:center">
-<div style="flex:1 1 50%"><p class="lbl">LEADERSHIP</p><h2 class="h2 mincho">Libertyを率いる代表</h2>
-<p class="mincho" style="margin:26px 0 12px;font-size:clamp(20px,2.6vw,26px);line-height:1.7;color:#1B3676">意味の見えない集客を、<br>数字で終わらせる。</p>
-<p style="margin:0 0 28px;line-height:2.05">店舗の現場に立ち、その後も長く店舗の集客に関わるなかで、「反応は良かったのに客席は変わらない」場面を何度も見てきました。続けるかやめるかを数字で決められる集客を、一店舗ずつ増やしていきます。</p>
-<a class="pill" href="company/#message">代表メッセージを読む<i>→</i></a></div>
-<figure style="flex:0 1 420px;margin:0"><img src="ceo.jpg" alt="代表取締役社長 林 秀永" width="480" height="600" style="width:100%;height:auto;border-radius:22px;display:block;box-shadow:0 20px 50px rgba(28,35,83,.15)">
-<figcaption style="margin-top:16px"><span style="font-size:13px;color:#5B6785">代表取締役社長</span><br><span style="font-size:22px;font-weight:900;letter-spacing:.1em">林 秀永</span> <span style="font-family:'Outfit',sans-serif;font-size:12px;letter-spacing:.2em;color:#8FA3C0">HAYASHI HIDENAGA</span></figcaption></figure>
+<section class="sec" id="flow" style="background:#F7F8FA"><div class="wrap">
+<div class="shead"><p class="no">03<b>FLOW</b></p><div><h2 class="mincho">ご相談から効果の判断まで</h2><p class=lead>店舗集客パッケージの場合の流れです。効果が数字に出るまで3〜4ヶ月かかるため、最低契約期間は6ヶ月としています。</p></div></div>
+<div class="flow"><div><span class="st">STEP 01</span><h3>お問い合わせ・<wbr>ヒアリング</h3><span class="term">30〜60分</span><p>店舗数・業態・今の集客の悩みを伺います。オンラインで行います。</p><p class="ask"><span style="display:block;font-size:11px;color:#6B7590">お願いすること</span>店舗の情報</p></div><div><span class="st">STEP 02</span><h3>無料商圏診断</h3><span class="term">約1週間</span><p>お店のまわりに何人いて、誰に何回届ければよいかをお出しします。</p><p class="ask"><span style="display:block;font-size:11px;color:#6B7590">お願いすること</span>店舗の住所</p></div><div><span class="st">STEP 03</span><h3>ご提案・<wbr>お見積り</h3><span class="term">約1〜2週間</span><p>施策と予算、比べる店の選び方、費用を回収できる来店数をお出しします。</p><p class="ask"><span style="display:block;font-size:11px;color:#6B7590">お願いすること</span>客単価・粗利の目安</p></div><div><span class="st">STEP 04</span><h3>ご契約・<wbr>準備</h3><span class="term">約2〜3週間</span><p>広告アカウント、計測の準備、クリエイターの手配を行います。</p><p class="ask"><span style="display:block;font-size:11px;color:#6B7590">お願いすること</span>売上・客数データの共有</p></div><div><span class="st">STEP 05</span><h3>制作・<wbr>配信開始</h3><span class="term">1〜2ヶ月目</span><p>動画の撮影、店舗ページ、広告配信、Googleマップ整備を始めます。</p><p class="ask"><span style="display:block;font-size:11px;color:#6B7590">お願いすること</span>撮影日の調整</p></div><div><span class="st">STEP 06</span><h3>計測・<wbr>月次レポート</h3><span class="term">毎月</span><p>施策した店と比べる店の差、口コミの変化、次に変えることをお伝えします。</p><p class="ask"><span style="display:block;font-size:11px;color:#6B7590">お願いすること</span>月1回の定例</p></div><div><span class="st">STEP 07</span><h3>見直し・<wbr>継続判断</h3><span class="term">3〜6ヶ月目</span><p>続ける・変える・止めるを、数字をもとに一緒に決めます。</p><p class="ask"><span style="display:block;font-size:11px;color:#6B7590">お願いすること</span>判断の場</p></div></div>
 </div></section>
 
-<section class="sec" id="news">
-<div class="wrap">
-<div class="split" style="display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
-<div><p class="lbl">NEWS</p><h2 class="h2 mincho">お知らせ</h2></div><a class="pill" href="news/">お知らせ一覧を見る<i>→</i></a></div>
-<div class="news" style="border-top:1px solid #e6e9f0">
-<a href="business/"><time style="font-family:'Outfit',sans-serif;color:#5B6785">2027.01.02</time><span class="tag">お知らせ</span><span>事業内容のページを公開しました</span></a>
-<a href="news/"><time style="font-family:'Outfit',sans-serif;color:#5B6785">2026.12</time><span class="tag">お知らせ</span><span>ホームページをリニューアルしました</span></a>
+<section class="sec" id="measure"><div class="wrap">
+<div class="shead"><p class="no">04<b>MEASURE</b></p><div><h2 class="mincho">毎月お出しする数字</h2><p class=lead>「やった」で終わらせず、次の一手を決めるための数字を毎月お渡しします。</p></div></div>
+<div class="kpis"><div><span class="k">REACH</span><h3>届いた人数と回数</h3><p>商圏のうち、何人に何回届いたか。届く前に判断しないための数字です。</p></div><div><span class="k">ACTION</span><h3>保存・経路検索・予約</h3><p>動画や広告を見た人が、お店に向けて動いたか。再生数より重く見ます。</p></div><div><span class="k">VISIT</span><h3>来店と売上・客数の差</h3><p>施策した店と比べる店を分け、その差で効果を判断します。</p></div><div><span class="k">REVIEW</span><h3>口コミの数と中身</h3><p>来店が口コミとして残っているか。止めても残る集客の目安です。</p></div><div><span class="k">COST</span><h3>費用を回収できる来店数</h3><p>客単価と粗利から、何人来れば元が取れるかを先に決めます。</p></div><div><span class="k">NEXT</span><h3>次に変えること</h3><p>効かなかった場合も、業態・価格帯・範囲など原因を数字で残します。</p></div></div>
+</div></section>
+
+<section class="sec" id="tech"><div class="wrap">
+<div class="shead"><p class="no">05<b>TECHNOLOGY</b></p><div><h2 class="mincho">自社ツールとAI</h2><p class=lead>集客の設計から効果の検証までの手間を減らし、店舗ごとの数字を会社に貯めていきます。</p></div></div>
+<div class="svc" style="border-top:1px solid #1C2353">
+<div class="row"><span class="n">T1</span><h3>Liberclip<small>クリエイター向け台本ツール</small></h3><p>店名と場所を入れると、お店の情報を調べ、台本・絵コンテ・撮る順番・投稿文までまとめて作ります。初めての人でも、お店でスマホを見ながら1カットずつ撮れます。</p><div><ul><li>台本・絵コンテ</li><li>撮影の順番・テロップ</li><li>投稿文・納品管理</li></ul></div></div>
+<div class="row"><span class="n">T2</span><h3>集客データの一元管理<small>社内ツール</small></h3><p>人選・商圏・広告・口コミ・売上の数字を一か所にまとめ、施策した店と比べる店の差をAIが毎月読み取り、次に変えることを洗い出します。</p><div><ul><li>商圏・広告の記録</li><li>比較店との差の集計</li><li>AIによる月次の読み取り</li></ul></div></div>
 </div></div></section>
 
-<section style="padding:0 0 120px">
-<div class="wrap"><div class="split" style="display:flex;gap:20px">
-<a href="contact/" style="flex:1 1 50%;display:block;text-decoration:none;color:#fff;border-radius:22px;padding:44px 40px;background:#1C2353"><p style="margin:0 0 6px;font-family:'Outfit',sans-serif;font-size:13px;letter-spacing:.25em;color:#8ED3DC">CONTACT</p><p class="mincho" style="margin:0 0 10px;font-size:26px">お問い合わせ</p><p style="margin:0;font-size:14px;opacity:.85">取材・協業・採用など、サービス以外のご相談もこちらから。</p></a>
-<a href="service/#form" style="flex:1 1 50%;display:block;text-decoration:none;color:#fff;border-radius:22px;padding:44px 40px;background:linear-gradient(120deg,#DE4F5A,#E8794F)"><p style="margin:0 0 6px;font-family:'Outfit',sans-serif;font-size:13px;letter-spacing:.25em;color:#FFE3DA">FREE CHECK</p><p class="mincho" style="margin:0 0 10px;font-size:26px">無料商圏診断</p><p style="margin:0;font-size:14px;opacity:.9">お店のまわりに何人いて、誰に何回届ければよいかを、費用をかけずにお出しします。</p></a>
+<section class="sec" id="leadership"><div class="wrap">
+<div class="shead"><p class="no">06<b>MESSAGE</b></p><div><h2 class="mincho">代表メッセージ</h2></div></div>
+<div class="two" style="display:flex;gap:56px;align-items:flex-start;margin-left:280px">
+<figure style="flex:0 0 260px;margin:0"><img src="ceo.jpg" alt="代表取締役社長 林 秀永" width="480" height="600" style="width:100%;height:auto;display:block"><figcaption style="margin-top:12px;font-size:13px">代表取締役社長<br><b style="font-size:18px;letter-spacing:.1em">林 秀永</b></figcaption></figure>
+<div style="flex:1"><p class="mincho" style="margin:0 0 18px;font-size:22px;line-height:1.7">意味の見えない集客を、<br>数字で終わらせる。</p>
+<p style="margin:0 0 22px">店舗の現場に立ち、その後も長く店舗の集客に関わるなかで、「反応は良かったのに客席は変わらない」場面を何度も見てきました。続けるかやめるかを数字で決められる集客を、一店舗ずつ増やしていきます。</p>
+<a class="btn" href="company/#message">メッセージを読む</a></div>
+</div></div></section>
+
+<section class="sec" id="recruit" style="background:#1C2353;color:#fff;border-top:0"><div class="wrap">
+<div class="shead" style="margin-bottom:32px"><p class="no" style="color:#9AA3B8">07<b style="color:#fff">RECRUIT</b></p><div><h2 class="mincho">作って終わりにせず、<br>数字を見て次を決める<br>仲間を募集しています。</h2></div></div>
+<div class="two" style="display:flex;gap:0;margin-left:280px;border-top:1px solid rgba(255,255,255,.25)">
+<div style="flex:1;padding:18px 20px 18px 0"><p style="margin:0;font-size:12px;color:#B7C2D6">募集職種</p><p style="margin:2px 0 0;font-size:17px;font-weight:700">広告運用・キャスティング</p></div>
+<div style="flex:1;padding:18px 20px;border-left:1px solid rgba(255,255,255,.25)"><p style="margin:0;font-size:12px;color:#B7C2D6">募集職種</p><p style="margin:2px 0 0;font-size:17px;font-weight:700">動画編集者</p></div>
+<div style="flex:1;padding:18px 20px;border-left:1px solid rgba(255,255,255,.25)"><p style="margin:0;font-size:12px;color:#B7C2D6">働き方</p><p style="margin:2px 0 0;font-size:15px;font-weight:700">正社員・業務委託<br>東京（リモートあり）</p></div>
+</div>
+<div style="margin:28px 0 0 280px" class="rc"><a class="btn" href="recruit/" style="border-color:#fff">採用情報を見る</a></div>
+</div></section>
+
+<section class="sec" id="news" style="border-top:0"><div class="wrap">
+<div class="shead"><p class="no">08<b>NEWS</b></p><div><h2 class="mincho">お知らせ</h2></div></div>
+<div class="news" style="margin-left:280px;border-top:1px solid #1C2353">
+<a href="business/"><time class="en" style="color:#6B7590">2027.01.02</time><span class="tag">お知らせ</span><span>事業内容を更新しました</span></a>
+<a href="news/"><time class="en" style="color:#6B7590">2026.12</time><span class="tag">お知らせ</span><span>ホームページをリニューアルしました</span></a>
+</div>
+<div style="margin:24px 0 0 280px" class="rc"><a class="btn" href="news/">一覧を見る</a></div>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap">
+<div class="two" style="display:flex;gap:0;border:1px solid #1C2353">
+<a href="service/#form" style="flex:1;display:block;padding:40px 36px;text-decoration:none;background:#C8424D;color:#fff"><p class="en" style="margin:0;font-size:12px;letter-spacing:.18em;opacity:.85">FREE CHECK</p><p class="mincho" style="margin:6px 0 8px;font-size:24px">無料商圏診断 →</p><p style="margin:0;font-size:13px">お店のまわりに何人いて、誰に何回届ければよいかを、費用をかけずにお出しします。</p></a>
+<a href="contact/" style="flex:1;display:block;padding:40px 36px;text-decoration:none"><p class="en" style="margin:0;font-size:12px;letter-spacing:.18em;color:#6B7590">CONTACT</p><p class="mincho" style="margin:6px 0 8px;font-size:24px">お問い合わせ →</p><p style="margin:0;font-size:13px">SNS運用・キャスティングのみのご相談、取材・協業・採用のお問い合わせもこちらから。</p></a>
 </div></div></section>
 </main>
-<footer style="background:#1C2353;color:#fff;padding:72px 0 28px">
+<footer style="border-top:1px solid #1C2353;padding:64px 0 28px">
 <div class="wrap">
-<div class="split" style="display:flex;gap:48px;justify-content:space-between;flex-wrap:wrap">
-<div style="flex:1 1 280px">
-<p style="margin:0;font-family:'Outfit',sans-serif;font-size:30px;font-weight:700;letter-spacing:.02em">Liberty</p>
-<p class="mincho" style="margin:6px 0 18px;font-size:16px">店舗の集客を、数字で管理する。</p>
-<a class="pill" href="contact/" style="min-height:44px">お問い合わせ<i>→</i></a>
-</div>
+<div class="two" style="display:flex;gap:48px;justify-content:space-between">
+<div style="flex:1 1 300px"><img src="logo.png" alt="Liberty株式会社" style="height:30px;width:auto;display:block">
+<p style="margin:16px 0 0;font-size:13px;line-height:1.9">Liberty株式会社（リバティ）<br>店舗の集客を、数字で管理する会社です。<br>対応エリア：全国</p></div>
 <nav class="fnav" aria-label="フッターメニュー" style="flex:2 1 480px">
-<div><p>COMPANY</p><a href="company/">会社概要</a><a href="company/#mvv">理念</a><a href="company/#message">代表メッセージ</a></div>
-<div><p>BUSINESS</p><a href="business/">事業内容</a><a href="service/">店舗集客パッケージ</a><a href="service/#price">料金</a><a href="cases/">事例・取引先</a><a href="news/">お知らせ</a></div>
-<div><p>CONTACT</p><a href="service/#form">無料商圏診断</a><a href="contact/">お問い合わせ</a><a href="recruit/">採用情報</a></div>
-</nav>
-</div>
-<div style="margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:12px;color:#B7C2D6">
-<span>Liberty株式会社（リバティ）</span><span><a href="service/#privacy" style="color:#B7C2D6">プライバシーポリシー</a>　© Liberty Inc. All Rights Reserved.</span>
-</div></div></footer>
-</body></html>
+<div><p>COMPANY</p><a href="company/">会社概要</a><a href="company/#mvv">理念</a><a href="company/#message">代表メッセージ</a><a href="recruit/">採用情報</a></div>
+<div><p>BUSINESS</p><a href="business/">事業内容</a><a href="service/">店舗集客パッケージ</a><a href="service/#price">料金</a><a href="cases/">事例・取引先</a></div>
+<div><p>CONTACT</p><a href="service/#form">無料商圏診断</a><a href="contact/">お問い合わせ</a><a href="news/">お知らせ</a></div>
+</nav></div>
+<div style="margin-top:48px;padding-top:18px;border-top:1px solid #E3E6EC;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:12px;color:#6B7590">
+<a href="service/#privacy" style="color:#6B7590">プライバシーポリシー</a><span>© Liberty Inc.</span></div>
+</div></footer></body></html>
