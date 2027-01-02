@@ -60,15 +60,18 @@ br.sp-only{display:inline !important}
 .menu summary::-webkit-details-marker{display:none}
 .menu .panel{position:absolute;right:0;top:50px;width:min(86vw,320px);background:#fff;border:1px solid #E3E6EC;padding:8px 20px;box-shadow:0 12px 30px rgba(28,35,83,.12)}
 .menu .panel a{display:block;padding:12px 0;border-bottom:1px solid #EEF0F4;text-decoration:none;font-weight:500}
-.menu .panel a:last-child{border-bottom:0}
-@media (max-width:980px){.gnav{display:none}.menu{display:block}}</style>
+.menu .panel a:last-child{border-bottom:0}.fnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fnav p{margin:0 0 10px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;color:#9AA3B8}
+.fnav a{display:block;padding:3px 0;font-size:14px;text-decoration:none}
+.fnav a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:0 auto;padding:0 32px}.btn{display:inline-flex;align-items:center;gap:18px;min-height:50px;padding:0 22px;border:1px solid #1C2353;border-radius:2px;background:#fff;color:#1C2353;text-decoration:none;font-size:14px;font-weight:700}.two{display:flex}
+@media (max-width:980px){.gnav{display:none}.menu{display:block}}@media (max-width:720px){.fnav{grid-template-columns:repeat(2,minmax(0,1fr))}.two{flex-direction:column}.wrap{padding:0 20px}}</style>
 </head><body>
 
 <div id="page" data-aud="multi" style="width: 100%; background: #ffffff; color: #1C2353; font-family: 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.8; display: flex; flex-direction: column">
 <header class="hd"><div class="in">
 <a href="../" style="display:block"><img src="../logo.png" alt="Liberty株式会社" style="height:28px;width:auto;display:block"></a>
-<nav class="gnav" aria-label="メインメニュー"><a href="../business/">事業内容</a><a href="../service/">サービス</a><a href="../cases/">事例</a><a href="../news/">お知らせ</a><a href="../company/">会社概要</a><a href="../recruit/">採用</a><a class="cta-s" href="../contact/">お問い合わせ</a></nav>
-<details class="menu"><summary aria-label="メニューを開く">MENU</summary><nav class="panel" aria-label="メニュー"><a href="../business/">事業内容</a><a href="../service/">サービス</a><a href="../cases/">事例</a><a href="../news/">お知らせ</a><a href="../company/">会社概要</a><a href="../recruit/">採用</a><a href="../service/#form">無料商圏診断</a><a href="../contact/">お問い合わせ</a></nav></details>
+<nav class="gnav" aria-label="メインメニュー"><a href="../about/">私たちについて</a><a href="../business/">事業内容</a><a href="../tech/">テクノロジー</a><a href="../cases/">事例</a><a href="../news/">お知らせ</a><a href="../company/">会社概要</a><a href="../recruit/">採用</a><a class="cta-s" href="../contact/">お問い合わせ</a></nav>
+<details class="menu"><summary aria-label="メニューを開く">MENU</summary><nav class="panel" aria-label="メニュー"><a href="../about/">私たちについて</a><a href="../business/">事業内容</a><a href="../tech/">テクノロジー</a><a href="../cases/">事例</a><a href="../news/">お知らせ</a><a href="../company/">会社概要</a><a href="../recruit/">採用</a><a href="../service/#form">無料商圏診断</a><a href="../contact/">お問い合わせ</a></nav></details>
 </div></header><section style="background: #ffffff"><div class="sp-tight" style="max-width: 1000px; margin: 0 auto; padding: 56px 32px 56px"><h1 style="margin: 0 0 10px; font-size: clamp(26px, 6vw, 38px); font-weight: 900; letter-spacing: 0.1em; line-height: 1.5; text-align: center; color: #1C2353">会社概要</h1><p style="margin: 0 auto 36px; max-width: 760px; font-size: 16px; line-height: 1.9; text-align: center; color: #1C2353">店舗の<wbr>集客を、<wbr>数字で<wbr>管理する<wbr>会社です。</p><h2 id="info" style="margin: 0 0 18px; padding: 0 0 10px; border-bottom: 3px solid #6EBFCB; font-size: clamp(20px, 4.6vw, 26px); font-weight: 900; letter-spacing: 0.08em; color: #1C2353; scroll-margin-top: 110px">会社情報</h2>
 <div style="max-width: 860px; margin: 0 auto">
 <table class="ctable" style="width: 100%; border-collapse: collapse"><tbody>
@@ -109,17 +112,21 @@ br.sp-only{display:inline !important}
 <a href="../service/#form" style="display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 60px; margin-top: 28px; background: #DE4F5A; color: #ffffff; text-decoration: none; padding: 12px 44px; border-radius: 40px; font-weight: 900; font-size: 18px; letter-spacing: 0.08em; box-shadow: 0 4px 0 rgba(0,0,0,0.08)">無料で<wbr>商圏診断を<wbr>申し込む<svg aria-hidden="true" width="30" height="10" viewBox="0 0 30 10"><path d="M0 9 H28 L20 2" fill="none" stroke="#ffffff" stroke-width="2"></path></svg></a>
 </div>
 </div>
-</section><footer style="background: #ffffff; border-top: 1px solid #e3e6ee">
-<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-wrap: wrap; gap: 24px 64px">
-<div style="flex: 1 1 260px; min-width: 0"><a href="../"><img src="../logo.png" alt="Liberty株式会社" style="height: 34px; width: auto; display: block"></a><p style="margin: 14px 0 0; font-size: 14px; color: #1C2353">Liberty株式会社（リバティ）<br>対応エリア：全国</p></div>
-<nav aria-label="フッターメニュー" style="flex: 2 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 24px">
-<div style="display: flex; flex-direction: column"><a href="../business/" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">事業内容</a><a href="../service/" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">サービス</a><a href="../service/#price" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">料金</a><a href="../service/#faq" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">よくある質問</a><a href="../service/#form" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">無料商圏診断</a></div>
-<div style="display: flex; flex-direction: column"><a href="../company/" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">会社概要</a><a href="../cases/" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">事例・取引先</a><a href="../news/" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">お知らせ</a><a href="../recruit/" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">採用情報</a></div>
-<div style="display: flex; flex-direction: column"><a href="../" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">トップ</a><a href="../contact/" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">お問い合わせ</a><a href="../service/#privacy" style="color: #1C2353; text-decoration: none; font-size: 14px; line-height: 2.2">プライバシーポリシー</a></div>
-</nav>
-</div>
-<p style="margin: 0; padding: 18px 24px; background: #F3F4F6; font-size: 12px; color: #1C2353; text-align: center">Copyright © Liberty Inc.</p>
-</footer>
+</section><footer style="border-top:1px solid #1C2353;padding:64px 0 28px">
+<div class="wrap">
+<div class="two" style="display:flex;gap:48px;justify-content:space-between">
+<div style="flex:1 1 280px"><img src="../logo.png" alt="Liberty株式会社" style="height:30px;width:auto;display:block">
+<p style="margin:16px 0 0;font-size:13px;line-height:1.9">Liberty株式会社（リバティ）<br>店舗の集客を、数字で管理する会社です。<br>対応エリア：全国</p>
+<p style="margin:18px 0 0"><a class="btn" href="../contact/" style="min-height:44px">お問い合わせ</a></p></div>
+<nav class="fnav" aria-label="フッターメニュー" style="flex:2 1 520px">
+<div><p>COMPANY</p><a href="../about/">私たちについて</a><a href="../company/">会社概要</a><a href="../leadership/">代表・メンバー</a><a href="../alliance/">アライアンス・協業</a><a href="../recruit/">採用情報</a></div>
+<div><p>BUSINESS</p><a href="../business/">事業内容</a><a href="../services/package/">店舗集客パッケージ</a><a href="../services/sns/">SNS運用代行</a><a href="../services/casting/">キャスティング</a><a href="../services/meo/">MEO整理代行</a><a href="../services/ai/">AI対策代行</a><a href="../tech/">テクノロジー</a></div>
+<div><p>INFO</p><a href="../cases/">事例・取引先</a><a href="../news/">お知らせ</a><a href="../service/#form">無料商圏診断</a><a href="../service/#price">料金</a><a href="../contact/">お問い合わせ</a></div>
+</nav></div>
+<div style="margin-top:48px;padding-top:18px;border-top:1px solid #E3E6EC;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:#4A5370">
+<a href="../service/#privacy" style="color:#4A5370">プライバシーポリシー</a><a href="../policy/security/" style="color:#4A5370">情報セキュリティ基本方針</a><a href="../policy/harassment/" style="color:#4A5370">ハラスメント防止に関する基本方針</a><span style="margin-left:auto">© Liberty Inc.</span></div>
+<p style="margin:14px 0 0;font-size:11px;color:#6B7590;line-height:1.8">※Instagramは Instagram, LLC の、TikTokは ByteDance Ltd. の、Google マップは Google LLC の商標または登録商標です。</p>
+</div></footer>
 </div>
 <script>{const O='「『（';let t;
 const blockOf=e=>{while(e&&getComputedStyle(e).display.startsWith('inline'))e=e.parentElement;return e};
